@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HIPPIE APES · WARDROBE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Righteous&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════════
+   HIPPIE APES — WARDROBE BUILDER
+   Psychedelic · Groovy · Bold
+══════════════════════════════════════════════ */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#1a0a00;
+  --bg2:#221205;
+  --bg3:#2e1a08;
+  --panel:#1e0f02;
+  --border:rgba(255,200,60,.12);
+  --border2:rgba(255,200,60,.28);
+
+  /* Hippie palette */
+  --yellow:#f5d800;
+  --orange:#ff7a00;
+  --red:#e8002a;
+  --pink:#ff3fa4;
+  --green:#3ddc62;
+  --teal:#00d4b4;
+  --blue:#2196ff;
+  --purple:#b44dff;
+
+  --text:#fff8e8;
+  --muted:rgba(255,248,232,.45);
+  --gold:#ffc846;
+}
+
+/* Psychedelic swirl cursor */
+html { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='5' fill='%23f5d800' opacity='.9'/%3E%3C/svg%3E") 12 12, auto; }
+
+html,body{height:100%;overflow:hidden}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Nunito',sans-serif;
+  display:flex;flex-direction:column;
+}
+
+/* ── PSYCHEDELIC BACKGROUND ── */
+.psycho-bg{
+  position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;opacity:.25
+}
+.psycho-circle{
+  position:absolute;border-radius:50%;filter:blur(80px);
+  animation:drift 12s ease-in-out infinite alternate
+}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(30px,20px) scale(1.1)}}
+
+/* ── TOP BAR ── */
+.topbar{
+  position:relative;z-index:10;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;height:64px;
+  background:rgba(26,10,0,.9);
+  border-bottom:2px solid rgba(245,216,0,.18);
+  backdrop-filter:blur(16px);
+  flex-shrink:0
+}
+.logo{
+  font-family:'Lilita One',cursive;
+  font-size:26px;letter-spacing:.04em;
+  background:linear-gradient(90deg,var(--yellow),var(--orange),var(--pink),var(--purple),var(--teal));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  filter:drop-shadow(0 0 12px rgba(245,216,0,.3))
+}
+.logo-sub{
+  font-family:'Righteous',cursive;font-size:10px;letter-spacing:.2em;
+  color:var(--muted);display:block;margin-top:-4px;
+  -webkit-text-fill-color:var(--muted)
+}
+.topbar-right{display:flex;align-items:center;gap:10px}
+.chain-badge{
+  display:flex;align-items:center;gap:6px;padding:6px 14px;
+  border-radius:20px;background:rgba(33,150,255,.1);
+  border:1px solid rgba(33,150,255,.3);
+  font-size:11px;font-family:'Righteous',cursive;
+  color:#2196ff;letter-spacing:.08em
+}
+.chain-dot{width:6px;height:6px;border-radius:50%;background:#2196ff;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+.wallet-btn{
+  display:flex;align-items:center;gap:8px;
+  padding:10px 20px;border-radius:12px;
+  background:linear-gradient(135deg,var(--yellow),var(--orange));
+  border:none;color:#1a0a00;
+  font-size:13px;font-family:'Righteous',cursive;
+  font-weight:700;letter-spacing:.06em;
+  cursor:pointer;transition:all .2s;
+  box-shadow:0 4px 20px rgba(245,216,0,.25)
+}
+.wallet-btn:hover{transform:translateY(-1px);box-shadow:0 6px 28px rgba(245,216,0,.4)}
+.wallet-btn:active{transform:scale(.97)}
+.wallet-btn.connected{
+  background:linear-gradient(135deg,var(--teal),var(--blue));
+  box-shadow:0 4px 20px rgba(0,212,180,.25)
+}
+.wallet-icon{font-size:16px}
+
+/* ── GATE SCREEN ── */
+#gateScreen{
+  position:fixed;inset:0;z-index:200;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at center, #2e1205 0%, #100600 100%);
+  flex-direction:column;gap:0
+}
+.gate-inner{
+  text-align:center;max-width:480px;
+  animation:fadeUp .8s ease both
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.gate-ape{
+  font-size:80px;
+  animation:sway 3s ease-in-out infinite alternate;
+  display:block;margin-bottom:4px;
+  filter:drop-shadow(0 0 30px rgba(245,216,0,.5))
+}
+@keyframes sway{0%{transform:rotate(-5deg)}100%{transform:rotate(5deg)}}
+.gate-title{
+  font-family:'Lilita One',cursive;font-size:52px;line-height:1;
+  background:linear-gradient(135deg,var(--yellow) 0%,var(--orange) 40%,var(--pink) 70%,var(--purple) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:8px;
+  filter:drop-shadow(0 0 30px rgba(245,216,0,.3))
+}
+.gate-sub{
+  font-family:'Righteous',cursive;font-size:13px;letter-spacing:.15em;
+  color:var(--muted);margin-bottom:28px;text-transform:uppercase
+}
+.gate-desc{
+  font-size:15px;color:var(--muted);line-height:1.7;margin-bottom:32px
+}
+.gate-desc strong{color:var(--yellow)}
+.gate-connect-btn{
+  padding:16px 40px;border-radius:16px;border:none;
+  background:linear-gradient(135deg,var(--yellow),var(--orange),var(--pink));
+  color:#1a0a00;font-family:'Lilita One',cursive;
+  font-size:20px;letter-spacing:.06em;cursor:pointer;
+  transition:all .25s;
+  box-shadow:0 8px 40px rgba(245,216,0,.35);
+  animation:glowPulse 2.5s ease-in-out infinite
+}
+@keyframes glowPulse{0%,100%{box-shadow:0 8px 40px rgba(245,216,0,.35)}50%{box-shadow:0 8px 60px rgba(245,216,0,.6)}}
+.gate-connect-btn:hover{transform:translateY(-3px) scale(1.03)}
+.gate-contract{
+  margin-top:20px;font-size:10px;font-family:'Righteous',cursive;
+  color:rgba(255,248,232,.2);letter-spacing:.04em
+}
+.gate-error{
+  margin-top:16px;color:var(--red);font-size:13px;
+  background:rgba(232,0,42,.1);border:1px solid rgba(232,0,42,.2);
+  border-radius:8px;padding:10px 16px;display:none
+}
+.gate-checking{
+  display:none;flex-direction:column;align-items:center;gap:12px;margin-top:20px
+}
+.rainbow-bar{
+  width:200px;height:4px;border-radius:2px;
+  background:linear-gradient(90deg,var(--yellow),var(--orange),var(--pink),var(--purple),var(--teal),var(--green));
+  background-size:200% 100%;
+  animation:rainbow-shift 1.5s linear infinite
+}
+@keyframes rainbow-shift{0%{background-position:0%}100%{background-position:200%}}
+
+/* ── MAIN LAYOUT ── */
+.layout{
+  display:flex;flex:1;overflow:hidden;
+  position:relative;z-index:1
+}
+
+/* ── LEFT PANEL ── */
+.left-panel{
+  width:280px;flex-shrink:0;
+  background:rgba(30,15,2,.95);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;overflow:hidden;
+  backdrop-filter:blur(8px)
+}
+.panel-head{
+  padding:14px 16px;border-bottom:1px solid var(--border);
+  font-family:'Righteous',cursive;font-size:9px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--muted)
+}
+
+/* Upload */
+.upload-zone{
+  margin:12px;border:2px dashed rgba(245,216,0,.25);border-radius:12px;
+  padding:14px;text-align:center;cursor:pointer;transition:all .2s;position:relative
+}
+.upload-zone:hover,.upload-zone.drag{
+  border-color:var(--yellow);background:rgba(245,216,0,.04);
+  box-shadow:0 0 20px rgba(245,216,0,.1)
+}
+.upload-zone input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.upload-emoji{font-size:24px;display:block;margin-bottom:4px}
+.upload-text{font-size:11px;color:var(--muted);line-height:1.5}
+.upload-text b{color:var(--yellow);display:block;margin-bottom:1px}
+
+/* Layer list */
+.layers-wrap{flex:1;overflow-y:auto;padding:8px}
+.layers-wrap::-webkit-scrollbar{width:3px}
+.layers-wrap::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+
+.layer-item{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 10px;border-radius:10px;cursor:pointer;
+  border:1px solid transparent;transition:all .15s;margin-bottom:3px
+}
+.layer-item:hover{background:rgba(255,200,60,.06)}
+.layer-item.active{
+  background:rgba(245,216,0,.07);
+  border-color:rgba(245,216,0,.2)
+}
+.layer-stripe{width:3px;height:30px;border-radius:2px;flex-shrink:0}
+.layer-thumb{
+  width:38px;height:38px;border-radius:8px;
+  background:var(--bg3);border:1px solid var(--border);
+  overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  font-size:16px;color:var(--muted);position:relative
+}
+.layer-thumb img{width:100%;height:100%;object-fit:cover}
+.layer-info{flex:1;min-width:0}
+.layer-name{
+  font-size:13px;font-weight:700;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+.layer-item.active .layer-name{color:var(--yellow)}
+.layer-cnt{
+  font-family:'Righteous',cursive;font-size:9px;color:var(--muted);
+  margin-top:1px
+}
+.layer-vis{
+  font-size:13px;opacity:.35;cursor:pointer;flex-shrink:0;padding:2px;
+  transition:opacity .15s
+}
+.layer-vis:hover{opacity:1}
+
+/* Stats */
+.stats-box{padding:12px 16px;border-top:1px solid var(--border)}
+.stats-row{display:flex;gap:8px;margin-bottom:8px}
+.stat-pill{
+  flex:1;background:var(--bg3);border:1px solid var(--border);
+  border-radius:10px;padding:8px 10px;text-align:center
+}
+.stat-n{
+  font-family:'Lilita One',cursive;font-size:20px;
+  background:linear-gradient(135deg,var(--yellow),var(--orange));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text
+}
+.stat-k{font-size:9px;font-family:'Righteous',cursive;color:var(--muted);letter-spacing:.08em}
+
+/* ── CANVAS CENTER ── */
+.canvas-area{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:transparent;position:relative;overflow:hidden
+}
+/* tiled peace signs */
+.canvas-area::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='12' fill='none' stroke='rgba(245,216,0,0.04)' stroke-width='1.5'/%3E%3Cline x1='30' y1='18' x2='30' y2='42' stroke='rgba(245,216,0,0.04)' stroke-width='1.5'/%3E%3Cline x1='30' y1='42' x2='20' y2='33' stroke='rgba(245,216,0,0.04)' stroke-width='1.5'/%3E%3Cline x1='30' y1='42' x2='40' y2='33' stroke='rgba(245,216,0,0.04)' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-size:60px 60px
+}
+
+.canvas-wrap{position:relative}
+.canvas-ring{
+  border-radius:24px;
+  padding:5px;
+  background:conic-gradient(from 0deg,var(--yellow),var(--orange),var(--red),var(--pink),var(--purple),var(--blue),var(--teal),var(--green),var(--yellow));
+  animation:spin-ring 8s linear infinite;
+  box-shadow:0 0 60px rgba(245,216,0,.2)
+}
+@keyframes spin-ring{to{filter:hue-rotate(360deg)}}
+.canvas-inner{
+  border-radius:20px;overflow:hidden;background:var(--bg);
+  position:relative
+}
+#mainCanvas{display:block;border-radius:20px}
+.canvas-tag{
+  position:absolute;bottom:12px;left:12px;
+  background:rgba(26,10,0,.8);border:1px solid rgba(245,216,0,.25);
+  border-radius:8px;padding:5px 12px;
+  font-family:'Righteous',cursive;font-size:11px;letter-spacing:.05em;
+  backdrop-filter:blur(12px);color:var(--yellow)
+}
+.rarity-tag{
+  position:absolute;top:12px;right:12px;
+  border-radius:8px;padding:5px 12px;
+  font-family:'Righteous',cursive;font-size:10px;letter-spacing:.1em;
+  backdrop-filter:blur(12px);
+  background:rgba(26,10,0,.8);border:1px solid rgba(245,216,0,.2)
+}
+
+.canvas-btns{
+  display:flex;gap:10px;margin-top:18px;position:relative;z-index:1
+}
+.gbtn{
+  padding:11px 22px;border-radius:12px;
+  font-family:'Righteous',cursive;font-size:13px;letter-spacing:.06em;
+  cursor:pointer;transition:all .2s;border:2px solid
+}
+.gbtn-outline{
+  background:transparent;border-color:rgba(245,216,0,.25);color:var(--muted)
+}
+.gbtn-outline:hover{border-color:var(--yellow);color:var(--yellow);background:rgba(245,216,0,.06)}
+.gbtn-red{
+  background:transparent;border-color:rgba(232,0,42,.3);color:rgba(232,0,42,.7)
+}
+.gbtn-red:hover{border-color:var(--red);color:var(--red);background:rgba(232,0,42,.06)}
+.gbtn-save{
+  background:linear-gradient(135deg,var(--green),var(--teal));
+  border-color:transparent;color:#0a1a10;font-weight:700;
+  box-shadow:0 4px 20px rgba(61,220,98,.2)
+}
+.gbtn-save:hover{transform:translateY(-2px);box-shadow:0 6px 28px rgba(61,220,98,.35)}
+.gbtn:active{transform:scale(.97)}
+
+/* ── RIGHT PANEL ── */
+.right-panel{
+  width:280px;flex-shrink:0;
+  background:rgba(30,15,2,.95);
+  border-left:1px solid var(--border);
+  display:flex;flex-direction:column;overflow:hidden;
+  backdrop-filter:blur(8px)
+}
+.traits-header{
+  padding:12px 16px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between
+}
+.traits-cat{display:flex;align-items:center;gap:8px}
+.cat-stripe{height:16px;width:3px;border-radius:2px;flex-shrink:0}
+.cat-lbl{font-family:'Righteous',cursive;font-size:14px;letter-spacing:.05em}
+.traits-meta{font-size:10px;font-family:'Righteous',cursive;color:var(--muted)}
+
+.search-bar{
+  margin:10px 12px 6px;position:relative
+}
+.search-bar input{
+  width:100%;background:var(--bg3);
+  border:1px solid var(--border);border-radius:10px;
+  padding:9px 12px 9px 36px;
+  color:var(--text);font-size:13px;font-family:'Nunito',sans-serif;
+  outline:none;transition:border .15s
+}
+.search-bar input:focus{border-color:rgba(245,216,0,.4)}
+.search-bar input::placeholder{color:var(--muted)}
+.search-icon{
+  position:absolute;left:11px;top:50%;transform:translateY(-50%);
+  font-size:14px;pointer-events:none;opacity:.5
+}
+
+.traits-scroll{flex:1;overflow-y:auto;padding:8px 10px}
+.traits-scroll::-webkit-scrollbar{width:3px}
+.traits-scroll::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+
+.none-btn{
+  width:100%;padding:9px;
+  border:1.5px dashed rgba(245,216,0,.2);border-radius:9px;
+  background:transparent;color:var(--muted);
+  font-family:'Righteous',cursive;font-size:11px;letter-spacing:.06em;
+  cursor:pointer;margin-bottom:10px;transition:all .15s
+}
+.none-btn:hover,.none-btn.sel{
+  border-color:var(--yellow);color:var(--yellow);
+  background:rgba(245,216,0,.05)
+}
+
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tcard{
+  border:1.5px solid var(--border);border-radius:12px;
+  background:var(--bg3);cursor:pointer;transition:all .2s;overflow:hidden;
+  position:relative
+}
+.tcard:hover{
+  border-color:rgba(245,216,0,.3);transform:translateY(-2px);
+  box-shadow:0 6px 20px rgba(0,0,0,.4)
+}
+.tcard.sel{
+  border-color:var(--yellow);
+  box-shadow:0 0 0 1px rgba(245,216,0,.2),0 6px 20px rgba(245,216,0,.1)
+}
+.tcard.sel::after{
+  content:'✓';position:absolute;top:5px;left:5px;
+  background:var(--yellow);color:#1a0a00;
+  width:18px;height:18px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:900;line-height:18px;text-align:center;
+  z-index:2
+}
+.tthumb{
+  height:90px;background:var(--bg2);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden
+}
+.tthumb img{
+  width:86px;height:86px;object-fit:contain;
+  image-rendering:pixelated
+}
+.tthumb-ph{font-size:28px;opacity:.2}
+.rarity-pip{
+  position:absolute;bottom:5px;right:5px;
+  width:7px;height:7px;border-radius:50%;
+}
+.tmeta{padding:8px 9px}
+.tname{font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tidx{font-size:9px;font-family:'Righteous',cursive;color:var(--muted);margin-top:2px}
+
+.no-traits-msg{
+  padding:40px 20px;text-align:center;
+  color:var(--muted);font-size:12px;line-height:1.8
+}
+.no-traits-msg .emoji{font-size:36px;display:block;margin-bottom:10px;opacity:.5}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:28px;left:50%;
+  transform:translateX(-50%) translateY(16px);
+  background:var(--bg3);border-radius:12px;
+  padding:12px 22px;font-size:13px;font-family:'Righteous',cursive;
+  letter-spacing:.04em;z-index:500;
+  opacity:0;transition:all .3s;white-space:nowrap;
+  border:1px solid var(--border2)
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.ok{border-color:rgba(61,220,98,.4);color:var(--green)}
+.toast.err{border-color:rgba(232,0,42,.4);color:var(--red)}
+.toast.info{border-color:rgba(245,216,0,.3);color:var(--yellow)}
+
+/* ── LOADING ── */
+.loader{
+  position:fixed;inset:0;z-index:300;background:rgba(26,10,0,.85);
+  display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;
+  backdrop-filter:blur(6px)
+}
+.loader.show{display:flex}
+.loader-ring{
+  width:48px;height:48px;border-radius:50%;
+  border:3px solid rgba(245,216,0,.15);
+  border-top-color:var(--yellow);
+  animation:spin .7s linear infinite
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loader-txt{font-family:'Righteous',cursive;font-size:12px;color:var(--muted);letter-spacing:.1em}
+</style>
+</head>
+<body>
+
+<!-- PSYCHEDELIC BG -->
+<div class="psycho-bg">
+  <div class="psycho-circle" style="width:600px;height:600px;background:#ff7a00;top:-200px;left:-200px;opacity:.3;animation-delay:0s"></div>
+  <div class="psycho-circle" style="width:500px;height:500px;background:#b44dff;top:200px;right:-150px;opacity:.25;animation-delay:-3s;animation-duration:15s"></div>
+  <div class="psycho-circle" style="width:400px;height:400px;background:#3ddc62;bottom:-100px;left:200px;opacity:.2;animation-delay:-6s;animation-duration:10s"></div>
+  <div class="psycho-circle" style="width:300px;height:300px;background:#2196ff;bottom:100px;right:300px;opacity:.2;animation-delay:-2s;animation-duration:18s"></div>
+</div>
+
+<!-- GATE SCREEN -->
+<div id="gateScreen">
+  <div class="gate-inner">
+    <span class="gate-ape">🦧</span>
+    <div class="gate-title">HIPPIE APES</div>
+    <div class="gate-sub">✌ Wardrobe Builder ✌</div>
+    <p class="gate-desc">
+      Exclusive for <strong>Hippie Apes Deluxe</strong> holders.<br>
+      Connect your wallet to verify ownership<br>and build your custom look.
+    </p>
+    <button class="gate-connect-btn" onclick="connectAndVerify()">
+      🦧 Connect Wallet
+    </button>
+    <div class="gate-checking" id="gateChecking">
+      <div class="rainbow-bar"></div>
+      <span style="font-family:'Righteous',cursive;font-size:11px;color:var(--muted);letter-spacing:.1em" id="checkingText">CONNECTING...</span>
+    </div>
+    <div class="gate-error" id="gateError"></div>
+    <div class="gate-contract">Contract: 0x3585b944...bc1c6 · Base</div>
+  </div>
+</div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div>
+    <div class="logo">HIPPIE APES</div>
+    <span class="logo-sub">✌ WARDROBE BUILDER</span>
+  </div>
+  <div class="topbar-right">
+    <div class="chain-badge">
+      <div class="chain-dot"></div>
+      BASE MAINNET
+    </div>
+    <button class="wallet-btn connected" id="walletBtn" onclick="showWalletInfo()">
+      <span class="wallet-icon">🦧</span>
+      <span id="walletText">Not Connected</span>
+    </button>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div class="layout">
+
+  <!-- LEFT -->
+  <div class="left-panel">
+    <div class="panel-head">Upload Traits</div>
+    <div class="upload-zone" id="uploadZone">
+      <input type="file" id="fileInput" multiple accept="image/png,image/webp" onchange="handleUpload(event)">
+      <span class="upload-emoji">🎨</span>
+      <div class="upload-text">
+        <b>Drop PNG files here</b>
+        Name: LayerName_TraitName.png<br>
+        e.g. fur_Golden.png
+      </div>
+    </div>
+
+    <div class="panel-head" style="margin-top:4px">Layers</div>
+    <div class="layers-wrap" id="layersWrap"></div>
+
+    <div class="stats-box">
+      <div class="stats-row">
+        <div class="stat-pill"><div class="stat-n" id="sTraits">0/6</div><div class="stat-k">TRAITS</div></div>
+        <div class="stat-pill"><div class="stat-n" id="sScore">0</div><div class="stat-k">RARITY PTS</div></div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-pill"><div class="stat-n" id="sBalance">—</div><div class="stat-k">APES HELD</div></div>
+        <div class="stat-pill"><div class="stat-n" id="sRank">—</div><div class="stat-k">RANK</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CANVAS -->
+  <div class="canvas-area">
+    <div class="canvas-wrap">
+      <div class="canvas-ring">
+        <div class="canvas-inner">
+          <canvas id="mainCanvas" width="560" height="560"></canvas>
+          <div class="canvas-tag" id="tokenTag">#????</div>
+          <div class="rarity-tag" id="rarityTag">☮ SELECT TRAITS</div>
+        </div>
+      </div>
+    </div>
+    <div class="canvas-btns">
+      <button class="gbtn gbtn-outline" onclick="randomizeAll()">🎲 Random</button>
+      <button class="gbtn gbtn-red" onclick="resetAll()">✕ Reset</button>
+      <button class="gbtn gbtn-save" onclick="saveImage()">⬇ Save PNG</button>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right-panel">
+    <div class="traits-header">
+      <div class="traits-cat">
+        <div class="cat-stripe" id="catStripe" style="background:var(--muted)"></div>
+        <div class="cat-lbl" id="catLabel">Select a layer</div>
+      </div>
+      <div class="traits-meta" id="traitsMeta">0 traits</div>
+    </div>
+    <div class="search-bar">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Search traits..." oninput="filterTraits()">
+    </div>
+    <div class="traits-scroll" id="traitsScroll">
+      <div class="no-traits-msg">
+        <span class="emoji">👈</span>
+        Choose a layer, then<br>upload your PNG files.
+      </div>
+    </div>
+  </div>
+
+</div><!-- /layout -->
+
+<!-- Loader -->
+<div class="loader" id="loader">
+  <div class="loader-ring"></div>
+  <div class="loader-txt" id="loaderTxt">LOADING...</div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════
+// CONTRACT CONFIG
+// ══════════════════════════════
+const CONTRACT  = '0x3585b94403ad38c31fc37d8b1354d424127bc1c6';
+const BASE_ID   = '0x2105'; // Base mainnet 8453
+const BASE_RPC  = 'https://mainnet.base.org';
+// ERC-721 balanceOf ABI
+const BAL_ABI   = '0x70a08231'; // balanceOf(address)
+
+// ══════════════════════════════
+// LAYERS
+// ══════════════════════════════
+const LAYER_CFG = [
+  { id:'background', label:'Background', color:'#2196ff',  order:0 },
+  { id:'fur',        label:'Fur',        color:'#ff7a00',  order:1 },
+  { id:'clothes',    label:'Clothes',    color:'#ff3fa4',  order:2 },
+  { id:'mouth',      label:'Mouth',      color:'#f5d800',  order:3 },
+  { id:'eyes',       label:'Eyes',       color:'#b44dff',  order:4 },
+  { id:'headdress',  label:'Headdress',  color:'#3ddc62',  order:5 },
+];
+
+const RARITY_PT  = { legendary:10, rare:5, uncommon:3, common:1 };
+const RARITY_COL = { legendary:'#ffc846', rare:'#b44dff', uncommon:'#47d4ff', common:'rgba(255,255,255,.3)' };
+
+const C = 560; // canvas size
+let layers   = {};
+let selected = {};
+let activeLayer = null;
+let wallet   = null;
+let balance  = 0;
+let query    = '';
+
+LAYER_CFG.forEach(c => { layers[c.id] = { traits:[], visible:true }; });
+
+// ══════════════════════════════
+// CANVAS
+// ══════════════════════════════
+const canvas = document.getElementById('mainCanvas');
+const ctx    = canvas.getContext('2d');
+
+function redraw() {
+  ctx.clearRect(0,0,C,C);
+  // checkerboard
+  const ts = 28;
+  for(let y=0;y<C;y+=ts) for(let x=0;x<C;x+=ts) {
+    ctx.fillStyle = ((x/ts+y/ts)%2===0)?'#1e1208':'#180e04';
+    ctx.fillRect(x,y,ts,ts);
+  }
+  LAYER_CFG.forEach(cfg => {
+    const lay = layers[cfg.id];
+    if(!lay.visible) return;
+    const i = selected[cfg.id];
+    if(i==null||i<0) return;
+    const t = lay.traits[i];
+    if(t?.img) ctx.drawImage(t.img,0,0,C,C);
+  });
+  updateStats();
+  renderLayers();
+}
+
+// ══════════════════════════════
+// UPLOAD
+// ══════════════════════════════
+const uz = document.getElementById('uploadZone');
+uz.addEventListener('dragover', e=>{e.preventDefault();uz.classList.add('drag')});
+uz.addEventListener('dragleave', ()=>uz.classList.remove('drag'));
+uz.addEventListener('drop', e=>{e.preventDefault();uz.classList.remove('drag');handleFiles(Array.from(e.dataTransfer.files))});
+
+function handleUpload(e){ handleFiles(Array.from(e.target.files)); e.target.value=''; }
+
+async function handleFiles(files) {
+  setLoader(true,'LOADING TRAITS...');
+  let n=0;
+  for(const f of files){
+    if(!/\.(png|webp)$/i.test(f.name)) continue;
+    const raw  = f.name.replace(/\.(png|webp)$/i,'');
+    const parts= raw.split('_');
+    let lid=null, tname=raw;
+    if(parts.length>=2){
+      const p0=parts[0].toLowerCase();
+      const m=LAYER_CFG.find(c=>c.id===p0||c.label.toLowerCase()===p0);
+      if(m){lid=m.id;tname=parts.slice(1).join(' ');}
+    }
+    if(!lid){ for(const c of LAYER_CFG){ if(raw.toLowerCase().includes(c.id)){lid=c.id;break;} } }
+    if(!lid) lid=activeLayer||LAYER_CFG[0].id;
+    const img=await loadImg(f);
+    layers[lid].traits.push({name:tname,img,rarity:detectRarity(tname),file:f});
+    n++;
+  }
+  setLoader(false);
+  renderLayers();
+  if(activeLayer) renderTraits(activeLayer);
+  showToast(n>0?`Loaded ${n} traits 🎨`:'No PNG files found','info');
+}
+
+function loadImg(f){
+  return new Promise(r=>{
+    const i=new Image(); i.onload=()=>r(i);
+    i.src=URL.createObjectURL(f);
+  });
+}
+function detectRarity(n){
+  const l=n.toLowerCase();
+  if(l.includes('legendary')) return 'legendary';
+  if(l.includes('rare'))      return 'rare';
+  if(l.includes('uncommon'))  return 'uncommon';
+  return 'common';
+}
+
+// ══════════════════════════════
+// LEFT PANEL
+// ══════════════════════════════
+function renderLayers(){
+  const w=document.getElementById('layersWrap');
+  w.innerHTML=LAYER_CFG.map(cfg=>{
+    const lay=layers[cfg.id];
+    const si=selected[cfg.id];
+    const sel=si!=null&&si>=0?lay.traits[si]:null;
+    const act=activeLayer===cfg.id;
+    return `<div class="layer-item${act?' active':''}" onclick="setLayer('${cfg.id}')">
+      <div class="layer-stripe" style="background:${cfg.color}"></div>
+      <div class="layer-thumb">${sel?`<img src="${sel.img.src}">`:'<span>+</span>'}</div>
+      <div class="layer-info">
+        <div class="layer-name">${cfg.label}</div>
+        <div class="layer-cnt">${lay.traits.length} traits${sel?` · #${String(si+1).padStart(3,'0')}':''}</div>
+      </div>
+      <div class="layer-vis" onclick="toggleVis(event,'${cfg.id}')">${lay.visible?'👁':'🙈'}</div>
+    </div>`;
+  }).join('');
+}
+
+function toggleVis(e,id){
+  e.stopPropagation();
+  layers[id].visible=!layers[id].visible;
+  redraw();
+}
+
+// ══════════════════════════════
+// RIGHT PANEL
+// ══════════════════════════════
+function setLayer(id){
+  activeLayer=id;
+  renderLayers();
+  renderTraits(id);
+  const cfg=LAYER_CFG.find(c=>c.id===id);
+  document.getElementById('catStripe').style.background=cfg.color;
+  document.getElementById('catLabel').textContent=cfg.label;
+  document.getElementById('searchInput').value='';
+  query='';
+}
+
+function filterTraits(){ query=document.getElementById('searchInput').value.toLowerCase(); if(activeLayer)renderTraits(activeLayer); }
+
+function renderTraits(lid){
+  const lay=layers[lid];
+  const list=lay.traits.filter(t=>!query||t.name.toLowerCase().includes(query));
+  document.getElementById('traitsMeta').textContent=`${lay.traits.length} traits`;
+  const si=selected[lid]??-1;
+  let h=`<button class="none-btn${si===-1?' sel':''}" onclick="pick('${lid}',-1)">∅ No Trait</button>`;
+  if(!list.length){
+    h+=`<div class="no-traits-msg"><span class="emoji">☮</span>Upload PNG files named<br><b style="color:var(--yellow)">${lid}_TraitName.png</b></div>`;
+  } else {
+    h+=`<div class="tgrid">${list.map(t=>{
+      const ri=lay.traits.indexOf(t);
+      return `<div class="tcard${ri===si?' sel':''}" onclick="pick('${lid}',${ri})">
+        <div class="tthumb">
+          <img src="${t.img.src}" alt="${t.name}">
+          <div class="rarity-pip" style="background:${RARITY_COL[t.rarity]}"></div>
+        </div>
+        <div class="tmeta">
+          <div class="tname">${t.name}</div>
+          <div class="tidx">#${String(ri+1).padStart(3,'0')} · ${t.rarity[0].toUpperCase()}</div>
+        </div>
+      </div>`;
+    }).join('')}</div>`;
+  }
+  document.getElementById('traitsScroll').innerHTML=h;
+}
+
+function pick(lid,idx){
+  selected[lid]=idx;
+  redraw();
+  renderTraits(lid);
+}
+
+// ══════════════════════════════
+// STATS
+// ══════════════════════════════
+function updateStats(){
+  let cnt=0,score=0;
+  LAYER_CFG.forEach(cfg=>{
+    const i=selected[cfg.id];
+    if(i!=null&&i>=0){cnt++;const t=layers[cfg.id].traits[i];if(t)score+=RARITY_PT[t.rarity]||1;}
+  });
+  const pct=score/(LAYER_CFG.length*10)*100;
+  let rank='—';
+  if(cnt>0){
+    if(pct>=80)rank='★★★';
+    else if(pct>=60)rank='★★';
+    else if(pct>=40)rank='★';
+    else rank='☆';
+  }
+  // rarity label
+  let rl='☮ SELECT TRAITS',rc='var(--muted)';
+  if(cnt>0){
+    if(pct>=80){rl='⚡ LEGENDARY';rc=RARITY_COL.legendary;}
+    else if(pct>=60){rl='✦ RARE';rc=RARITY_COL.rare;}
+    else if(pct>=40){rl='◆ UNCOMMON';rc=RARITY_COL.uncommon;}
+    else{rl='· COMMON';rc=RARITY_COL.common;}
+  }
+  document.getElementById('sTraits').textContent=`${cnt}/${LAYER_CFG.length}`;
+  document.getElementById('sScore').textContent=score;
+  document.getElementById('sRank').textContent=rank;
+  document.getElementById('rarityTag').textContent=rl;
+  document.getElementById('rarityTag').style.color=rc;
+  // token id hash
+  let h=0;LAYER_CFG.forEach((c,i)=>{h+=((selected[c.id]??-1)+1)*(i+1)*137;});
+  document.getElementById('tokenTag').textContent=cnt>0?'#'+String(Math.abs(h)%3333+1).padStart(4,'0'):'#????';
+}
+
+// ══════════════════════════════
+// ACTIONS
+// ══════════════════════════════
+function randomizeAll(){
+  LAYER_CFG.forEach(cfg=>{
+    const t=layers[cfg.id].traits;
+    selected[cfg.id]=t.length>0?Math.floor(Math.random()*t.length):-1;
+  });
+  redraw();
+  if(activeLayer)renderTraits(activeLayer);
+  showToast('Random look generated 🎲','info');
+}
+
+function resetAll(){
+  selected={};redraw();
+  if(activeLayer)renderTraits(activeLayer);
+  showToast('Reset ✕');
+}
+
+function saveImage(){
+  const ec=document.createElement('canvas');
+  ec.width=C;ec.height=C;
+  const ex=ec.getContext('2d');
+  LAYER_CFG.forEach(cfg=>{
+    if(!layers[cfg.id].visible)return;
+    const i=selected[cfg.id];
+    if(i==null||i<0)return;
+    const t=layers[cfg.id].traits[i];
+    if(t?.img)ex.drawImage(t.img,0,0,C,C);
+  });
+  const a=document.createElement('a');
+  const tag=document.getElementById('tokenTag').textContent.replace('#','');
+  a.download=`hippie-ape-${tag}.png`;
+  a.href=ec.toDataURL('image/png');
+  a.click();
+  showToast('PNG saved! ✌','ok');
+}
+
+// ══════════════════════════════
+// BASE WALLET + HOLDER GATE
+// ══════════════════════════════
+async function connectAndVerify(){
+  if(!window.ethereum){
+    showGateError('Please install MetaMask or Coinbase Wallet 🦊');
+    return;
+  }
+  setGateChecking(true,'CONNECTING WALLET...');
+  try {
+    const accounts=await window.ethereum.request({method:'eth_requestAccounts'});
+    wallet=accounts[0];
+    setGateChecking(true,'SWITCHING TO BASE...');
+    // Switch to Base
+    try{
+      await window.ethereum.request({method:'wallet_switchEthereumChain',params:[{chainId:BASE_ID}]});
+    }catch(sw){
+      if(sw.code===4902){
+        await window.ethereum.request({method:'wallet_addEthereumChain',params:[{
+          chainId:BASE_ID,chainName:'Base',
+          nativeCurrency:{name:'Ethereum',symbol:'ETH',decimals:18},
+          rpcUrls:[BASE_RPC],blockExplorerUrls:['https://basescan.org']
+        }]});
+      }
+    }
+    setGateChecking(true,'CHECKING HIPPIE APES...');
+    balance=await getBalance(wallet);
+    if(balance<1){
+      showGateError(`No Hippie Apes found in ${shortAddr(wallet)}. You need at least 1 NFT to access the Wardrobe 🦧`);
+      setGateChecking(false);
+      return;
+    }
+    // GRANTED
+    document.getElementById('walletText').textContent=shortAddr(wallet);
+    document.getElementById('sBalance').textContent=balance;
+    document.getElementById('gateScreen').style.display='none';
+    showToast(`Welcome back, ${shortAddr(wallet)} · ${balance} Ape${balance>1?'s':''} ✌`,'ok');
+  }catch(e){
+    setGateChecking(false);
+    if(e.code!==4001)showGateError('Connection failed. Try again.');
+  }
+}
+
+async function getBalance(addr){
+  // Call balanceOf via eth_call
+  const padded='0x000000000000000000000000'+addr.slice(2).toLowerCase();
+  const data=BAL_ABI+padded.slice(2);
+  try{
+    const res=await window.ethereum.request({
+      method:'eth_call',
+      params:[{to:CONTRACT,data},'latest']
+    });
+    return parseInt(res,16)||0;
+  }catch(e){ return 0; }
+}
+
+function setGateChecking(show,txt=''){
+  const el=document.getElementById('gateChecking');
+  el.style.display=show?'flex':'none';
+  if(txt)document.getElementById('checkingText').textContent=txt;
+  document.getElementById('gateError').style.display='none';
+}
+
+function showGateError(msg){
+  const el=document.getElementById('gateError');
+  el.textContent=msg;el.style.display='block';
+  setGateChecking(false);
+}
+
+function showWalletInfo(){
+  if(wallet) showToast(`${shortAddr(wallet)} · ${balance} Apes · Base`,'info');
+}
+
+function shortAddr(a){return a.slice(0,6)+'...'+a.slice(-4);}
+
+if(window.ethereum){
+  window.ethereum.on('accountsChanged',a=>{wallet=a[0]||null;if(!wallet)location.reload();});
+  window.ethereum.on('chainChanged',()=>location.reload());
+}
+
+// ══════════════════════════════
+// KEYBOARD
+// ══════════════════════════════
+document.addEventListener('keydown',e=>{
+  if(!activeLayer)return;
+  const lay=layers[activeLayer];
+  const cur=selected[activeLayer]??-1;
+  if(e.key==='ArrowRight'||e.key==='ArrowDown'){
+    e.preventDefault();pick(activeLayer,cur<lay.traits.length-1?cur+1:-1);
+  }
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp'){
+    e.preventDefault();pick(activeLayer,cur===-1?lay.traits.length-1:Math.max(-1,cur-1));
+  }
+  if(e.key>='1'&&e.key<='6'){const c=LAYER_CFG[+e.key-1];if(c)setLayer(c.id);}
+});
+
+// ══════════════════════════════
+// HELPERS
+// ══════════════════════════════
+function setLoader(show,txt=''){
+  document.getElementById('loader').classList.toggle('show',show);
+  if(txt)document.getElementById('loaderTxt').textContent=txt;
+}
+let tt=null;
+function showToast(msg,type=''){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.className='toast show'+(type?' '+type:'');
+  clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// INIT
+renderLayers();
+redraw();
+setLayer(LAYER_CFG[0].id);
+</script>
+</body>
+</html>
